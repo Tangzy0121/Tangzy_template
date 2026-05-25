@@ -1,24 +1,5 @@
-// ============================================================
+// 多项式 NTT (Number Theoretic Transform)
 // Category: 数学 (Mathematics)
-// Template: 多项式 NTT (Number Theoretic Transform)
-// Description: 多项式 NTT (Number Theoretic Transform)
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 using Z = ModInt<998244353>;
 vector<Z> roots{0, 1};
@@ -54,9 +35,10 @@ void ntt(vector<Z> &a, bool invert) {
   }
 }
 vector<Z> convolution(vector<Z> a, vector<Z> b) {
-  int n = 1; while (n < int(a.size() + b.size()) - 1) n <<= 1;
+  int n = 1, sz = a.size() + b.size() - 1;
+  while (n < sz) n <<= 1;
   a.resize(n); b.resize(n); ntt(a, false); ntt(b, false);
   for (int i = 0; i < n; i++) a[i] *= b[i];
-  ntt(a, true); a.resize(int(a_.size() + b_.size()) - 1);
+  ntt(a, true); a.resize(sz);
   return a;
 }

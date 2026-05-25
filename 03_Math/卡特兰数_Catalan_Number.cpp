@@ -1,24 +1,5 @@
-// ============================================================
+// 卡特兰数 (Catalan Number)
 // Category: 数学 (Mathematics)
-// Template: 卡特兰数 (Catalan Number)
-// Description: C_n = \frac{1}{n+1}\binom{2n}{n} = \binom{2n}{n} - \binom{2n}{n-1}。 应用：合法括号序列、出栈序列、凸多边形三角划分、二叉搜索树个数等。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 // 前 n 项卡特兰数 (模质数)
 vector<Z> catalan(int n) {

@@ -1,24 +1,5 @@
-// ============================================================
+// 多边形 (Polygon)
 // Category: 计算几何 (Geometry)
-// Template: 多边形 (Polygon)
-// Description: 有向面积、点在多边形内、质心、简单多边形判定等。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 // 多边形有向面积 (逆时针为正)
 template<typename T>

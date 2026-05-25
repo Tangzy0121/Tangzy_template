@@ -1,24 +1,5 @@
-// ============================================================
+// 原根 & BSGS
 // Category: 数学 (Mathematics)
-// Template: 原根 \& BSGS
-// Description: 原根 \& BSGS
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 i64 primitive_root(i64 p) { // p 为质数
   vector<i64> factors; i64 phi = p - 1, x = phi;

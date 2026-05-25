@@ -1,24 +1,5 @@
-// ============================================================
+// 杂项几何 (Misc)
 // Category: 计算几何 (Geometry)
-// Template: 杂项几何 (Misc)
-// Description: 最近点对 (分治 O(n log n))、整数几何辅助函数。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 // 最近点对 (分治 O(n log n)): 返回最近距离的平方
 template<typename T>

@@ -1,24 +1,5 @@
-// ============================================================
+// 康托展开 & 逆康托展开
 // Category: 杂类 (Utilities)
-// Template: 康托展开 \& 逆康托展开
-// Description: 排列与字典序排名的双射。康托展开: 排列 → 排名(0-based); 逆展开: 排名 → 排列。O(n log n) 配合 BIT。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 // 康托展开: 排列 a (0~n-1) 的字典序排名 (0-based), 需 BIT 查已用数字
 template<typename T>

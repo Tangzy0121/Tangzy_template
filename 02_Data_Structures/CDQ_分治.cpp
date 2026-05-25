@@ -1,40 +1,32 @@
-// ============================================================
+// CDQ 分治 — 三维偏序
+// 例题: 洛谷 P3810 陌上花开
+// n 个元素, 每个有属性 (a,b,c), 对每个 i 求满足 a_j<=a_i, b_j<=b_i, c_j<=c_i 的 j 的个数 (含自己)
+// O(n log^2 n), 依赖 Fenwick
 // Category: 数据结构 (Data Structures)
-// Template: CDQ 分治
-// Description: 解决三维偏序等离线分治问题, O(n log n log V)。核心: 左半更新右半 + BIT 统计。 
-// ============================================================
 
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
+#include "树状数组_Fenwick_Tree_BIT_-_基础树状数组_1D.cpp"
 
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
-
-// 三维偏序通用框架: 按 a 排序 -> CDQ(b) -> BIT(c)
-// event = {a, b, c, type} type=1 查询 / 0 修改
-void cdq(vector<Event> &e, int l, int r) {
+struct Event { int a, b, c, w, ans; };
+void cdq(vector<Event> &e, int l, int r, Fenwick<int> &bit) {
   if (l >= r) return;
   int mid = (l + r) >> 1;
-  cdq(e, l, mid); cdq(e, mid + 1, r);
-  sort(e.begin() + l, e.begin() + mid + 1, [](auto &x, auto &y) { return x.b < y.b; });
-  sort(e.begin() + mid + 1, e.begin() + r + 1, [](auto &x, auto &y) { return x.b < y.b; });
+  cdq(e, l, mid, bit); cdq(e, mid + 1, r, bit);
+  // 合并: 左区间贡献给右区间
   int i = l;
   for (int j = mid + 1; j <= r; j++) {
     while (i <= mid && e[i].b <= e[j].b) {
-      if (e[i].type == 0) bit.add(e[i].c, e[i].val);
+      bit.add(e[i].c, e[i].w);
       i++;
     }
-    if (e[j].type == 1) ans[e[j].idx] += bit.sum(e[j].c);
+    e[j].ans += bit.sum(e[j].c + 1); // sum[0, c]
   }
-  for (int k = l; k < i; k++) if (e[k].type == 0) bit.add(e[k].c, -e[k].val);
+  // 清理
+  for (int k = l; k < i; k++) bit.add(e[k].c, -e[k].w);
+  // 按 b 归并
+  inplace_merge(e.begin() + l, e.begin() + mid + 1, e.begin() + r + 1,
+    [](auto &x, auto &y) { return x.b < y.b; });
 }
+// 使用:
+// 1. 按 a 排序, 合并相同 (a,b,c) 的元素 (记次数 w)
+// 2. cdq(e, 0, n-1, bit)
+// 3. ans[e[i].id] = e[i].ans + e[i].w - 1

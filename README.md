@@ -1,82 +1,62 @@
 # Tangzy's Algorithm Template Library
 
-Algorithm competition code library — 138 C++ templates across 6 categories, Jiangly-style (struct + template, PascalCase, K&R braces).
+184 C++ algorithm templates for competitive programming. Jiangly-style (struct + template, PascalCase, K&R braces), 0-indexed, [l, r) intervals.
+
+## Quick Start
+
+```cpp
+// Copy Header first, then paste templates below:
+#include <bits/stdc++.h>
+#include <ext/pb_ds/assoc_container.hpp>
+using f32 = double;        using u32 = uint32_t;
+using i64 = int64_t;       using u64 = uint64_t;
+using f64 = double;        using f80 = long double;
+using f128 = __float128;
+using i128 = __int128_t;   using u128 = __uint128_t;
+using namespace std;
+// Paste template here ↓
+```
 
 ## Directory Structure
 
 ```
 Tangzy_template/
-├── 01_Utilities/          # 10 templates — I/O, hashing, utilities
-├── 02_Data_Structures/    # 46 templates — Segment Tree, BIT, DSU, Treap, etc.
-├── 03_Math/               # 29 templates — Number Theory, NTT, FWT, Simplex, etc.
-├── 04_Graph/              # 36 templates — Flow, Matching, SCC, HLD, etc.
-├── 05_Strings/            # 10 templates — KMP, Z, AC, SA, SAM, PAM, etc.
-├── 06_Geometry/           #  7 templates — Point, Line, Polygon, Convex Hull, etc.
+├── Header                 # Common header
+├── 01_Utilities/          # 17 templates
+├── 02_Data_Structures/    # 54 templates
+├── 03_Math/               # 41 templates
+├── 04_Graph/              # 45 templates
+├── 05_Strings/            # 10 templates
+├── 06_Geometry/           #  7 templates
+├── 07_DP/                 # 10 templates
 └── README.md
 ```
 
-## Common Header
+## Conventions
 
-All files share this common header (included at top of each `.cpp` file):
+- **0-indexed** everywhere
+- **`[l, r)`** left-closed right-open for all range queries/updates
+- **TODO comments** mark framework/skeleton code that needs customization
 
-```cpp
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
+## Categories
 
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
+### 01_Utilities (17)
+I/O (int128/float128/fast), hash & pb_ds, PBDS ordered set/map, random & debug, discretization, subset enumeration/Gosper's Hack, Cantor expansion, common utilities (ceilDiv/floorDiv/sqrt), radix sort, game theory (SG/Nim/...), 0-1 fraction planning, meet-in-the-middle, simulated annealing, enumeration (permutation/combination), group cycle, diamond prefix sum.
 
-using namespace std;
-```
+### 02_Data_Structures (54)
+DSU×5 (plain/weighted/rollback/removable/complete), Fenwick×4 (1D/1D-range/2D/2D-range), SegmentTree×9 (point/lazy/ZKW/dynamic/persistent/0-1/merge-split/Li Chao/Beats), SparseTable×3 (1D/2D/complete), Disjoint Sparse Table, Trie×3 (plain/01-v1/01-v2), Monotonic Stack+Queue, 2D Sliding Window, Queue with Aggregation, Cartesian Tree, Bitset, Leftist Heap, Sqrt Decomposition, Mo×4 (standard/rollback/with-update/on-tree), Mo Twice Offline, CDQ Divide & Conquer, Segment Tree D&C, Treap×2 (rotating/FHQ), Splay, Link Cut Tree, Lazy Heap, Double Heap (median), Sliding Window Top-K, KD-Tree, Dancing Links (DLX), ODT, Sweep Line, Block List, SegTree of SparseTable.
 
-## Template Categories
+### 03_Math (41)
+Number Theory×4 (sieve/Miller-Rabin+Pollard-Rho/divisors/factorization), ModInt×3 (basic/dynamic/Montgomery), Misc NT (inverse linear+offline/fastGCD+exGCD/Euler phi+extended Euler), Combinatorics, NTT + Poly Family (inv/ln/exp/sqrt/pow/div), Matrix, Gauss Elimination, XOR Basis, FWT, Subset Convolution, Mobius Inversion, Primitive Root+BSGS+exBSGS, Lucas+exLucas, CRT+exCRT, Division Block, Catalan, Euclid-like, Adaptive Simpson, Lagrange Interpolation, Stirling+Bell+Motzkin+Narayana+Euler, Min25 Sieve, Du Jiao Sieve, Simplex, SOS DP / Dirichlet, Pell Equation, N-th Residue, Quadratic Residue, Berlekamp-Massey+Kitamasa.
 
-### 01_Utilities
-int128/float128 I/O, fast I/O, safe hash & pb_ds, PBDS ordered set/map, random & debug, binary search, sliding window, discretization, subset enumeration, Cantor expansion, common utilities.
+### 04_Graph (45)
+Graph class (Dijkstra/SPFA/Johnson), LCA (binary lifting), SCC (Tarjan), EBCC & v-BCC (block-cut tree), 2-SAT, HLD, Long Chain Decomposition, MaxFlow×2 (Dinic/ISAP), MinCostMaxFlow, Bounded Flow, Gomory-Hu Tree, Stoer-Wagner (global min cut), Hopcroft-Karp, KM (Hungarian), Blossom (general matching), Eulerian Graph, Segment Tree Graph, Topological Sort, Kruskal, Second MST, Chu-Liu (arborescence), Bipartite Check, Articulation Points, 0-1 BFS, Minimum Cycle, Lexicographically Smallest Shortest Path, Pseudo Forest, Parallel Binary Search, 3/4-Cycle Counting, Tree: Diameter/Centroid, DSU on Tree, Centroid Decomposition, Virtual Tree, Prufer (bidirectional), Tree Hash, Tree Difference, Tree Block, Dominator Tree, Steiner Tree, Bron-Kerbosch (max clique), Difference Constraints, Cactus.
 
-### 02_Data_Structures
-DSU (plain/weighted/rollback/persistent), Fenwick Tree (BIT), Segment Tree (standard/dynamic/0-1/persistent/merge-split/Li Chao), Sparse Table (1D/2D), Disjoint Sparse Table, Trie, Monotonic Stack/Queue, Queue with Aggregation, Cartesian Tree, Bitset, Leftist Heap, Sqrt Decomposition, Mo's Algorithm (standard/rollback), CDQ Divide & Conquer, Segment Tree Divide & Conquer, Treap (rotating/FHQ), Splay, Link Cut Tree, Lazy Heap, KD-Tree, Dancing Links (DLX), ODT, Sweep Line (rectangle union).
+### 05_Strings (10)
+KMP, Z-Function, Border Tree (fail tree), Manacher, String Hash, Aho-Corasick, Suffix Array (doubling), Suffix Automaton (SAM), Palindrome Automaton (PAM), Minimal Rotation (Duval/Lyndon).
 
-### 03_Math
-Number Theory (sieve, Miller-Rabin, Pollard-Rho), ModInt (Montgomery), Combinatorics, NTT (poly multiply/inv/log/exp/sqrt/pow/div), Matrix, Gaussian Elimination, XOR Basis, Game Theory (SG), FWT, Mobius Inversion, Primitive Root & BSGS, Lucas, CRT/exCRT, Integer Division Block, Catalan, Euclid-like, Adaptive Simpson, Lagrange Interpolation, Stirling Numbers, Min25 Sieve, Simplex, Subset Convolution.
+### 06_Geometry (7)
+Point2D, Line & Segment, Polygon, Convex Hull (Andrew + Rotating Calipers + Minkowski Sum), Half-Plane Intersection, Circle (intersections + min enclosing circle), Misc (closest pair, polar sort, segment distance).
 
-### 04_Graph
-Graph class (Dijkstra/SPFA/Johnson), LCA (binary lifting), SCC (Tarjan), EBCC & v-BCC (block-cut tree), 2-SAT, HLD, MaxFlow (Dinic), MinCostMaxFlow, Bounded Flow (upper/lower bounds), Stoer-Wagner (global min cut), Hopcroft-Karp (bipartite matching), KM (weighted bipartite matching), Blossom (general graph matching), Eulerian Graph, Segment Tree Graph, Topological Sort, Kruskal/Prim, Chu-Liu (minimum arborescence), Bipartite Check, Articulation Points, 0-1 BFS, Minimum Cycle, Lexicographically Smallest Shortest Path, Pseudo Forest, Parallel Binary Search, Tree Diameter/Centroid, DSU on Tree, Centroid Decomposition, Virtual Tree, Prufer Sequence, Dominator Tree, Steiner Tree, Bron-Kerbosch (max clique), Tree Hash, Difference Constraints.
-
-### 05_Strings
-KMP, Z-Function, Border Tree, Manacher, String Hash, Aho-Corasick, Suffix Array (doubling), Suffix Automaton (SAM), Palindrome Automaton (PAM), Minimal Expression (Duval/Lyndon).
-
-### 06_Geometry
-Point2D, Line & Segment, Polygon, Convex Hull (Andrew + Rotating Calipers + Minkowski Sum), Half-Plane Intersection, Circle (intersections + min enclosing circle), Miscellaneous (closest pair, polar sort, segment distance).
-
-## Usage
-
-Each `.cpp` file is self-contained (with the common header). To use a template:
-
-1. Copy the file content
-2. Remove the common header if already present in your code
-3. Compile with `g++ -std=c++20 -O2`
-
-## Dependencies
-
-Some templates depend on others within the library:
-- `BoundedFlow` depends on `MaxFlow` (Dinic)
-- `PolyDiv` depends on NTT (`convolution`, `polyInv`)
-- `SubsetConvolution` depends on FWT
-- `Stirling::s2Row` depends on NTT `convolution`
-- Geometry templates depend on `Point2D`
-
-## Source
-
-Extracted from `Algorithm.Tex` — Tangzy's personal LaTeX algorithm template book (91 pages), compiled with XeLaTeX.
-
-## License
-
-Personal use for competitive programming (Codeforces, AtCoder, Luogu, NowCoder, etc.).
+### 07_DP (10)
+Knapsack (0/1/complete/multiple monotonic queue), Digit DP, Convex Hull Trick, Quadrangle Inequality, WQS Binary Search, Tree DP (knap/reroot), Bitmask DP (TSP/subset), Plug DP (Hamiltonian circuit), LIS/LCS, Dynamic DP (HLD+matrix).

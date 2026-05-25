@@ -1,38 +1,47 @@
-// ============================================================
+// DSU on Tree (树上启发式合并 / Sack)
+// 例题: CF600E Lomsat gelral
+// 对每个子树, 求出现次数最多的颜色编号之和 (众数之和)
+// O(n log n)
 // Category: 图论 (Graph Theory)
-// Template: DSU on Tree (树上启发式合并)
-// Description: 维护每个子树的统计信息, 保留重儿子的贡献, 轻儿子暴力合并。O(n log n)。 
-// ============================================================
 
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
+// 维护全局: cnt[color] = 颜色出现次数, max_cnt = 当前最大次数, sum = 众数颜色之和
+int max_cnt = 0;
+i64 sum = 0;
+vector<int> cnt;
 
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
-
-// 框架: dfs1 求重儿子 → dfs2 保留重儿子 + 轻儿子 add/remove
-void dfs1(int u, int fa) { sz[u] = 1;
-  for (int v : g[u]) if (v != fa) { dfs1(v, u); sz[u] += sz[v];
-  if (sz[v] > sz[son[u]]) son[u] = v; }
+void add(int u, int fa, int skip, const vector<int> &col,
+         const vector<vector<int>> &g) {
+  int c = col[u]; cnt[c]++;
+  if (cnt[c] > max_cnt) max_cnt = cnt[c], sum = c;
+  else if (cnt[c] == max_cnt) sum += c;
+  for (int v : g[u]) if (v != fa && v != skip)
+    add(v, u, skip, col, g);
 }
-void add(int u, int fa, int skip) {
-  // 加入 u 的贡献到全局统计
-  for (int v : g[u]) if (v != fa && v != skip) add(v, u, skip);
+void remove(int u, int fa, const vector<int> &col,
+            const vector<vector<int>> &g) {
+  cnt[col[u]]--;
+  for (int v : g[u]) if (v != fa) remove(v, u, col, g);
 }
-void dfs2(int u, int fa, bool keep) {
-  for (int v : g[u]) if (v != fa && v != son[u]) dfs2(v, u, false);
-  if (son[u]) dfs2(son[u], u, true);
-  add(u, fa, son[u]); // 把轻儿子和自己加进去
-  ans[u] = current_query(); // 回答关于 u 子树的询问
-  if (!keep) remove(u, fa); // 清空贡献
+
+void dfs1(int u, int fa, vector<int> &sz, vector<int> &son,
+          const vector<vector<int>> &g) {
+  sz[u] = 1;
+  for (int v : g[u]) if (v != fa) {
+    dfs1(v, u, sz, son, g); sz[u] += sz[v];
+    if (sz[v] > sz[son[u]]) son[u] = v;
+  }
 }
+void dfs2(int u, int fa, bool keep, vector<i64> &ans,
+          const vector<int> &col, const vector<vector<int>> &g,
+          const vector<int> &sz, const vector<int> &son) {
+  for (int v : g[u]) if (v != fa && v != son[u]) dfs2(v, u, false, ans, col, g, sz, son);
+  if (son[u]) dfs2(son[u], u, true, ans, col, g, sz, son);
+  add(u, fa, son[u], col, g);   // 轻儿子和自己
+  ans[u] = sum;
+  if (!keep) {
+    remove(u, fa, col, g);
+    max_cnt = sum = 0;
+  }
+}
+// 使用:
+// cnt.resize(max_color+1); dfs1(1,0,sz,son,g); dfs2(1,0,true,ans,col,g,sz,son);

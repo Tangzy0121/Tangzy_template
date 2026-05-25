@@ -1,24 +1,5 @@
-// ============================================================
+// 树的直径 (Tree Diameter)
 // Category: 图论 (Graph Theory)
-// Template: 树的直径 (Tree Diameter)
-// Description: 两次 BFS/DFS O(n): 任选一点找最远点 u, 再从 u 找最远点 v, u-v 即为直径。 带权树：树形 DP, 维护每个节点向下的最长和次长路径。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 // 两次 BFS (仅适用于边权非负)
 pair<int, int> diameter(const vector<vector<int>> &g) {

@@ -1,24 +1,6 @@
-// ============================================================
+// 线段树 (Segment Tree) - ZKW 线段树 (全功能非递归)
+// 区间约定: [l, r) 左闭右开
 // Category: 数据结构 (Data Structures)
-// Template: 线段树 (Segment Tree) - ZKW 线段树 (全功能非递归)
-// Description: 线段树 (Segment Tree) - ZKW 线段树 (全功能非递归)
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 template<typename Node, bool WithLazy = false, typename Tag = int>
 struct SegTree {
@@ -34,8 +16,8 @@ struct SegTree {
   }
   public:
   int _n, n, logn; vector<Node> nodes; conditional_t<WithLazy, vector<Tag>, nullptr_t> tag;
-  seg_tree(int n) : seg_tree(vector<Node>(n + 1)) {}
-  seg_tree(const vector<Node> &v) : _n(v.size()), n(1 << (__lg(v.size() - 1) + 1)) {
+  SegTree(int n) : SegTree(vector<Node>(n + 1)) {}
+  SegTree(const vector<Node> &v) : _n(v.size()), n(1 << (__lg(v.size() - 1) + 1)) {
     logn = __lg(n); nodes.resize(n << 1);
     if constexpr (WithLazy) tag.resize(n);
     for (size_t i = 0; i < v.size(); i ++) nodes[i + n] = v[i];
@@ -46,7 +28,7 @@ struct SegTree {
     nodes[p] = x; for (p >>= 1; p >= 1; p >>= 1) push_up(p);
   }
   void update(int l, int r, const Tag& tag) {
-    l += n, r += n + 1;
+    l += n, r += n;
     if constexpr (WithLazy) for (int i = logn; i >= 1; i --) {
       if (((l >> i) << i) != l) push_down(l >> i); if (((r >> i) << i) != r) push_down((r - 1) >> i);
     }
@@ -58,7 +40,7 @@ struct SegTree {
     }
   }
   void force_update(int l, int r, const Tag& tag) {
-    l += n, r += n + 1;
+    l += n, r += n;
     if constexpr (WithLazy) for (int i = logn; i >= 1; i --) {
       if (((l >> i) << i) != l) push_down(l >> i); if (((r >> i) << i) != r) push_down((r - 1) >> i);
     }
@@ -93,16 +75,16 @@ struct SegTree {
   void divide(const Add &add, const Rollback &rollback) {
     auto dfs = [&](auto &self, int p) -> void {
       int len = 1 << (logn - __lg(p)); int l = (p ^ (1 << __lg(p))) * len;
-      if (add(nodes[p], p, l, l + len - 1) && p < n) {
+      if (add(nodes[p], p, l, l + len) && p < n) {
         self(self, p << 1);
         self(self, p << 1 | 1);
       }
-      rollback(nodes[p], p, l, l + len - 1);
+      rollback(nodes[p], p, l, l + len);
     };
     dfs(dfs, 1);
   }
   Node query(int l, int r) {
-    l += n, r += n + 1;
+    l += n, r += n;
     if constexpr (WithLazy) for (int i = logn; i >= 1; i --) {
       if (((l >> i) << i) != l) push_down(l >> i); if (((r >> i) << i) != r) push_down((r - 1) >> i);
     }
@@ -143,11 +125,11 @@ struct SegTree {
     } while (__builtin_popcount(l) != 1);
     return _n;
   }
-  friend ostream& operator<<(ostream& os, const seg_tree& seg) {
+  friend ostream& operator<<(ostream& os, const SegTree& seg) {
     for (int l = 0; l <= seg.logn; l ++) {
       for (int i = 1 << l; i < 1 << (l + 1); i ++) {
         int len = 1 << (seg.logn - l); int left = (i ^ (1 << l)) * len;
-        if (left < seg._n) os << '<' << left << '-' << min(left + len - 1, seg._n - 1) << ": " << seg.nodes[i] << ">, ";
+        if (left < seg._n) os << '[' << left << ',' << min(left + len, seg._n) << "): " << seg.nodes[i] << ">, ";
       }
       os << endl;
     }

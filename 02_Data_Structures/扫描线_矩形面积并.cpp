@@ -1,24 +1,5 @@
-// ============================================================
+// 扫描线 (矩形面积并)
 // Category: 数据结构 (Data Structures)
-// Template: 扫描线 (矩形面积并)
-// Description: 线段树维护扫描线, O(n log n) 求 n 个矩形的面积并 / 周长并。 核心：离散化 y 坐标, 水平扫描每个矩形[x1,x2, y1,y2], 线段树维护当前 x 位置的 y 覆盖长度。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 struct ScanLine {
   struct Event {

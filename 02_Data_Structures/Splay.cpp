@@ -1,24 +1,5 @@
-// ============================================================
+// Splay
 // Category: 数据结构 (Data Structures)
-// Template: Splay
-// Description: 含懒标记的 Splay 树, 支持区间修改、翻转、查询等。每次操作后 splay 到根保证均摊 O(log n)。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 template<typename Info, bool WithLazy = false, typename Tag = int>
 struct Splay {
@@ -84,12 +65,12 @@ struct Splay {
     int l = kth(k), r = kth(k + 1); splay(l); splay(r, l);
     nodes[r].ch[0] = t; nodes[t].fa = r; push_up(r); push_up(l);
   }
-  void update(int l, int r, const Tag &t) { // [l, r] 闭区间
-    int L = kth(l), R = kth(r + 2); splay(L); splay(R, L);
+  void update(int l, int r, const Tag &t) { // [l, r) 左闭右开, kth 为 1-indexed (含哨兵)
+    int L = kth(l + 1), R = kth(r + 1); splay(L); splay(R, L);
     apply(nodes[R].ch[0], t); push_up(R); push_up(L);
   }
-  Info query(int l, int r) {
-    int L = kth(l), R = kth(r + 2); splay(L); splay(R, L);
+  Info query(int l, int r) { // [l, r) 左闭右开
+    int L = kth(l + 1), R = kth(r + 1); splay(L); splay(R, L);
     return nodes[nodes[R].ch[0]].info;
   }
 };

@@ -1,0 +1,12 @@
+*.exe
+*.out
+*.o
+*.obj
+*.aux
+*.log
+*.pdf
+*.synctex.gz
+*.toc
+*.listing
+.vscode/
+.cph/

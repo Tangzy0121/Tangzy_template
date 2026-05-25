@@ -1,24 +1,5 @@
-// ============================================================
+// 二维 ST 表
 // Category: 数据结构 (Data Structures)
-// Template: 二维 ST 表
-// Description: 矩形 RMQ, 预处理 O(nm log n log m), 查询 O(1)。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 template<typename T, auto Func = [](T a, T b) { return max(a, b); }>
 struct SparseTable2D {

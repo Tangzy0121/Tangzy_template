@@ -1,24 +1,5 @@
-// ============================================================
+// 组合数学 (Combinatorics) - 组合数模板 (Combination Template)
 // Category: 数学 (Mathematics)
-// Template: 组合数学 (Combinatorics) - 组合数模板 (Combination Template)
-// Description: \begin{enumerate} \item 注意： 该模板依赖前文定义的 ModInt (Z)。 \item 动态取模警告： 如果涉及卢卡斯定理（Lucas Theorem）且模数是动态变化的，建议在 solve() 函数内部定义 Comb 实例。这是因为如果全局定义，且前一个测试点的模数大于当前测试点，预处理的数组大小和内容会因逆元失效或溢出逻辑导致 RE。 \end{enumerate} 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 struct Comb {
   int n;

@@ -1,24 +1,5 @@
-// ============================================================
+// 并查集 (DSU) - 可删除并查集
 // Category: 数据结构 (Data Structures)
-// Template: 并查集 (DSU) - 可删除并查集
-// Description: 并查集 (DSU) - 可删除并查集
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 struct DSU {
   vector<int> f, siz;
@@ -71,10 +52,10 @@ struct DSU {
 
   vector<vector<int>> groups(int begin = 0, int end = -1) {
     if (end == -1) {
-      end = f.size() - 1;
+      end = f.size();
     }
     vector<vector<int>> res(f.size());
-    for (int i = begin; i <= end; i++) {
+    for (int i = begin; i < end; i++) {
       res[find(i)].push_back(i);
     }
     erase_if(res, [](const vector<int> &v) {

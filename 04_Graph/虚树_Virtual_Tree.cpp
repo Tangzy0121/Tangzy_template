@@ -1,24 +1,5 @@
-// ============================================================
+// 虚树 (Virtual Tree)
 // Category: 图论 (Graph Theory)
-// Template: 虚树 (Virtual Tree)
-// Description: 给定 k 个关键点, 按 dfs 序排序后建出只含关键点+LCA的压缩树 O(k log k)。总点数\le 2k。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 // 前提: 已有 LCA 类和 in[], out[] 时间戳
 vector<vector<int>> build_virtual_tree(const vector<int> &key, const LCA &lca) {

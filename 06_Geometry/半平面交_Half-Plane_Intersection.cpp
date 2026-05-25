@@ -1,24 +1,5 @@
-// ============================================================
+// 半平面交 (Half-Plane Intersection)
 // Category: 计算几何 (Geometry)
-// Template: 半平面交 (Half-Plane Intersection)
-// Description: 求 n 个半平面的交集, 返回凸多边形 (可能为空)。每条直线有向, 指向半平面的"内部"。 复杂度: O(n log n)。 
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 template<typename T>
 vector<Point2D<T>> halfplane_intersection(vector<pair<Point2D<T>, Point2D<T>>> lines) {

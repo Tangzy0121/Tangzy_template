@@ -1,31 +1,27 @@
-// ============================================================
+// 枚举子集 & Gosper's Hack
 // Category: 杂类 (Utilities)
-// Template: 枚举子集 \& Gosper's Hack
-// Description: O(3) 枚举子集的子集; Gosper's Hack O(subsets) 枚举大小为 k 的子集。 
-// ============================================================
 
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
+// 枚举 mask 的所有子集 (降序, 包含空集)
+void for_subsets(int mask) {
+  for (int sub = mask; ; sub = (sub - 1) & mask) {
+    // use sub
+    if (sub == 0) break;
+  }
+}
 
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
+// 枚举 mask 的所有非空真超集 (升序)
+void for_supersets(int mask, int n) {
+  for (int sup = mask; sup < (1 << n); sup = (sup + 1) | mask) {
+    // use sup
+  }
+}
 
-using namespace std;
-
-
-// 枚举 mask 的所有非空子集 (降序)
-for (int sub = mask; sub; sub = (sub - 1) & mask) { /* use sub */ }
-
-// Gosper's Hack: 枚举 n 元素中恰好 k 个为 1 的所有 bitmask
-for (int mask = (1 << k) - 1; mask < (1 << n); ) {
-  // use mask
-  int c = mask & -mask, r = mask + c;
-  mask = (((r ^ mask) >> 2) / c) | r;
+// Gosper's Hack: 枚举 n 元素中恰好 k 个为 1 的所有 bitmask (升序)
+void ksubsets(int n, int k) {
+  if (k == 0) { /* use 0 */ return; }
+  for (int mask = (1 << k) - 1; mask < (1 << n); ) {
+    // use mask
+    int c = mask & -mask, r = mask + c;
+    mask = (((r ^ mask) >> 2) / c) | r;
+  }
 }

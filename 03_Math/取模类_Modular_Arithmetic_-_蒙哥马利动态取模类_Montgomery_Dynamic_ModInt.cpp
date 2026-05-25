@@ -1,24 +1,5 @@
-// ============================================================
+// 取模类 (Modular Arithmetic) - 蒙哥马利动态取模类 (Montgomery Dynamic ModInt)
 // Category: 数学 (Mathematics)
-// Template: 取模类 (Modular Arithmetic) - 蒙哥马利动态取模类 (Montgomery Dynamic ModInt)
-// Description: 取模类 (Modular Arithmetic) - 蒙哥马利动态取模类 (Montgomery Dynamic ModInt)
-// ============================================================
-
-#include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-
-using f32 = double;
-using u32 = uint32_t;
-using i64 = int64_t;
-using u64 = uint64_t;
-using f64 = double;
-using f80 = long double;
-using f128 = __float128;
-using i128 = __int128_t;
-using u128 = __uint128_t;
-
-using namespace std;
-
 
 struct MInt {
   using u32 = uint32_t;
